@@ -7,5 +7,13 @@ public class Corriente extends Cuenta{
         super(numeroCuenta, dniCliente, saldoActual);
         this.impuesto = impuesto;
     }
+
+    public double getImpuesto() {
+        return impuesto;
+    }
+
+    public void setImpuesto(double impuesto) {
+        this.impuesto = impuesto;
+    }
     
 }
