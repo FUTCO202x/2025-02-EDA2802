@@ -38,7 +38,32 @@ public class ServiceCuenta implements IServiceCuenta {
 
     @Override
     public List<Cuenta> obtenerCuentas() {
+        
         return cuentas;
+    }
+
+    @Override
+    public Cuenta obtenernumeroCuenta(String numeroCuenta) {
+   
+        throw new UnsupportedOperationException("Ingrese en numero de cuenta'");
+    }
+
+    @Override
+    public void crearCuenta(Cuenta cuenta) {
+        
+        throw new UnsupportedOperationException("Unimplemented method 'crearCuenta'");
+    }
+
+    @Override
+    public void retirarDinero(String numeroCuenta, double retiro) {
+        
+        throw new UnsupportedOperationException("Unimplemented method 'retirarDinero'");
+    }
+
+    @Override
+    public void ingresarDinero(String numeroCuenta, double ingreso) {
+       
+        throw new UnsupportedOperationException("Unimplemented method 'ingresarDinero'");
     }
 
 }
