@@ -9,5 +9,15 @@ public class Ahorro extends Cuenta{
         this.fechaCreacion = fechaCreacion;
     }
 
+
+    public String getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+
+    public void setFechaCreacion(String fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+    
     
 }

@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Scanner;
 
 import domain.Ahorro;
 import domain.Corriente;
@@ -9,6 +10,16 @@ public class App {
     public static void main(String[] args) throws Exception {
         ServiceCuenta serviceCuenta=new ServiceCuenta();
         //solamente debe usar este vector no se puede crear otros
-        List<Cuenta> cuentas=serviceCuenta.obtenerCuentas();
+        List<Cuenta> cuentas=serviceCuenta.obtenerCuentas();    
     }
+public class MenuApp {
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+        }
+        int opcion;
+        
+    }
+
+    
+}    
 }
