@@ -41,4 +41,39 @@ public class ServiceCuenta implements IServiceCuenta {
         return cuentas;
     }
 
+    /**
+     * @param numeroCuenta
+     * @return
+     */
+    @Override
+    public Cuenta obtenernumeroCuenta(String numeroCuenta) {
+        return null;
+    }
+
+    /**
+     * @param cuenta
+     */
+    @Override
+    public void crearCuenta(Cuenta cuenta) {
+
+    }
+
+    /**
+     * @param numeroCuenta
+     * @param retiro
+     */
+    @Override
+    public void retirarDinero(String numeroCuenta, double retiro) {
+
+    }
+
+    /**
+     * @param numeroCuenta
+     * @param ingreso
+     */
+    @Override
+    public void ingresarDinero(String numeroCuenta, double ingreso) {
+
+    }
+
 }
