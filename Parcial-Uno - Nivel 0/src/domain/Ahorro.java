@@ -8,6 +8,16 @@ public class Ahorro extends Cuenta{
         super(numeroCuenta, dniCliente, saldoActual);
         this.fechaCreacion = fechaCreacion;
     }
+public String getFechaCreacion() {
+    return fechaCreacion;
+}
+public void setFechaCreacion(String fechaCreacion) {
+    this.fechaCreacion = fechaCreacion;
+}
+@Override
+public String toString() {
+    return "Ahorro [fechaCreacion=" + fechaCreacion + "]";
+}
 
-    
+ 
 }

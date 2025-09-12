@@ -41,4 +41,10 @@ public class ServiceCuenta implements IServiceCuenta {
         return cuentas;
     }
 
+    @Override
+    public void crearCuenta(Cuenta cuenta) {
+        
+    }
+    
+    
 }
