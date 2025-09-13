@@ -41,4 +41,26 @@ public class ServiceCuenta implements IServiceCuenta {
         return cuentas;
     }
 
+    @Override
+    public Cuenta obtenernumeroCuenta(String numeroCuenta){
+        for (Cuenta cuenta: cuentas){
+            if (cuenta.getNumeroCuenta().equals(numeroCuenta)){
+                return cuenta;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void crearCuenta(Cuenta cuenta){
+        cuentas.add(cuenta);
+    }
+
+    @Override
+    public void retirarDinero(String numeroCuenta,double retiro){}
+
+    @Override
+    public void ingresarDinero(String numeroCuenta,double ingreso){}
+    
+    
 }
