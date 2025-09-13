@@ -19,70 +19,154 @@ public class App {
         int opcion= 0;
 
         //Ponemos a funcionar el Menú
-        while (opcion == 0){
+        while (true){
 
-            //Mostramos el menú con su opcion de entrada
+
+            //Mostramos el menú con su opcion de entrada y capturamos los datos de entrada
             menu.mostrarMenu();
             Scanner scanner = new Scanner(System.in);
             opcion = scanner.nextInt();
 
-            //La opcion 1 despliega un segundo menú
-            if (opcion==1){
-                //Mostramos el menú2
-                menu.menuListar();
-                System.out.println("Selecciona una opción:");
-                opcion=scanner.nextInt();
-                if (opcion==1){
-                    //Realizamos un for que recorra el vector cuentas de tipo Cuenta e imprima solo las cuentas de ahorro mediante instanceof
-                    for (Cuenta cuenta: cuentas){
-                        if (cuenta instanceof Ahorro){
-                            System.out.println(cuenta);
+            //Validamos los datos ingresados por el usuario basandonos en el menú
+            if (opcion < 1 || opcion>4){
+                System.out.println("Opción no valida, intente nuevamente");
+            }
+
+            //Si la opcion ingresada es valida, procesamos lo escogido por el usuario
+            switch (opcion) {
+                case 1:
+                    while (true) {
+                        menu.menuListar();
+                        System.out.println("Selecciona una opción:");
+                        opcion = scanner.nextInt();
+
+                        //Mediante un for recorrelos la lista y las mostramos
+                        if(opcion!=3 && opcion>0){
+                            for (Cuenta cuenta: cuentas){
+                                if(opcion==1 && cuenta instanceof Ahorro){
+                                    System.out.println(cuenta);
+                                }else if(opcion==2 && cuenta instanceof Corriente){
+                                    System.out.println(cuenta);
+                                } //validamos con instanceof el tipo de cuenta
+                            }
+                            
+                        } else if (opcion==3){
+                            break;
+                        } else {
+                            System.out.println("Opción no válida");
                         }
                     }
-                }
-                if (opcion==2){
-                    //Realizamos un for que recorra el vector cuentas de tipo Cuenta e imprima solo las cuentas corrientes mediante instanceof
-                    for (Cuenta cuenta: cuentas){
-                        if (cuenta instanceof Corriente){
-                            System.out.println(cuenta);
+                    break;
+
+                case 2:
+                    while (true) {
+                        menu.menuCrear();
+                        System.out.println("Selecciona una opción:");
+                        int  SubOpcion=scanner.nextInt();
+
+                        if(SubOpcion!=3 && SubOpcion>0 && SubOpcion<4){
+                            if (SubOpcion==1){
+                                scanner.nextLine();
+                                while (true) {
+                                    
+                                    System.out.println("Porfavor ingrese la siguiente información separada por espacios: número de cuenta, CC, Saldo de apertura de la cuenta y fecha de creación en formato (YYYY-MM-DD)");
+                                    
+                                    String DatosNueva_Cuenta= scanner.nextLine();
+                                    String [] NuevaCuenta = DatosNueva_Cuenta.split(" ");
+
+                                    if (NuevaCuenta.length ==4){
+
+                                        String numeroCuenta = NuevaCuenta[0];
+                                        long dniCliente = Long.parseLong(NuevaCuenta [1]);
+                                        double saldoActual = Double.parseDouble(NuevaCuenta [2]);
+                                        String fechaCreacion = NuevaCuenta [3];
+
+                                        Ahorro CuentaAhorro1 = new Ahorro(numeroCuenta, dniCliente, saldoActual, fechaCreacion);
+
+                                        serviceCuenta.crearCuenta(CuentaAhorro1);
+                                        System.out.println("Cuenta de ahorro creada con exito");
+                                        break;
+
+                                    }else{
+                                        System.out.println("Datos insuficientes para crear la cuenta o sobrepasaste el limite de los datos necesarios, porfavor revise");
+                                    }
+                                }
+                            }else if (SubOpcion==2){
+                                scanner.nextLine();
+                                while (true) {
+
+                                    System.out.println("Porfavor ingrese la siguiente información separada por espacios: número de cuenta, CC, Saldo de apertura de la cuenta y el impuesto a aplicar");
+
+                                    String DatosNueva_Cuenta= scanner.nextLine();
+                                    String[] NuevaCuenta = DatosNueva_Cuenta.split(" ");
+
+                                    if (NuevaCuenta.length == 4 ){
+
+                                        String numeroCuenta = NuevaCuenta[0];
+                                        long dniCliente = Long.parseLong(NuevaCuenta [1]);
+                                        double saldoActual = Double.parseDouble(NuevaCuenta [2]);
+                                        double impuesto = Double.parseDouble(NuevaCuenta [3]);
+
+                                        Corriente CuentaCorriente1 = new Corriente (numeroCuenta, dniCliente, saldoActual, impuesto);
+                                        serviceCuenta.crearCuenta(CuentaCorriente1);
+
+                                        System.out.println("Cuenta corriente creada con exito");
+                                        break;
+
+                                    }else{
+                                        System.out.println("Datos insuficientes para crear la cuenta o sobrepasaste el limite de los datos necesarios, porfavor revise");
+                                    }
+                                }
+                            }
+                        } else if (SubOpcion==3){
+                            break; 
+                        } else{
+                            System.out.println("Opción no valida");
                         }
                     }
-                }
-                if (opcion==3){
-                    break; //Hacer que funcione el regresar al menú principal
-                }
-            }
-            
-            //La opcion 2 despliega otro menú
-            if (opcion==2){
 
-                //Mostramos el menú2
-                menu.menuCrear();
-                System.out.println("Selecciona una opción:");
-                opcion=scanner.nextInt();
+                    break; 
 
-                if (opcion==1){
-                    //Crear una cuenta de ahorro pidiendo datos por consola
-                    System.out.println("Ingrese el número de cuenta:");
-                    String numeroCuenta= scanner.next();
-                    System.out.println("Ingrese el DNI del cliente:");
-                    long dniCliente= scanner.nextLong();
-                    System.out.println("Ingrese el saldo de apertura:");
-                    double saldoActual= scanner.nextDouble();
-                    System.out.println("Ingrese la fecha de creación (YYYY-MM-DD):");  
-                    String fechaCreacion= scanner.next();
-                    Ahorro ahorro1= new Ahorro(numeroCuenta, dniCliente, saldoActual, fechaCreacion);
-                    serviceCuenta.crearCuenta(ahorro1);
-                    System.out.println("Cuenta de ahorro creada exitosamente.");
-                    
-                }
-            }
+                case 3: 
 
-            if (opcion == 4){
-                System.out.println("Cerrando el programa...");
-                break;
+                    while (true){
+
+                        menu.menuBuscar();
+                        System.out.println("Selecciona una opción: ");
+                        opcion = scanner.nextInt();
+                        
+                        if (opcion != 3 && opcion >0 && opcion <4){
+                            scanner.nextLine();
+                            System.out.println("porfavor ingrese el numero de cuenta a buscar o ingrese la palabra CANCELAR para regresar: ");
+                            String buscarCuenta = scanner.nextLine();
+
+                            //Validamos el ingreso de la palabra clave
+                            if (buscarCuenta.equalsIgnoreCase("CANCELAR")){
+                                break;
+                            }
+
+                            for (Cuenta cuenta: cuentas){
+                                if(opcion==1 && cuenta instanceof Corriente && cuenta.getNumeroCuenta(). equals(buscarCuenta)){
+                                    System.out.println(cuenta);
+                                    break;
+
+                                } else if (opcion==2 && cuenta instanceof Ahorro && cuenta.getNumeroCuenta().equals(buscarCuenta)){
+                                    System.out.println(cuenta);
+                                    break;
+                                }
+                            }
+                        } else if (opcion==3){
+                            break;
+                        } else{
+                            System.out.println("Opción no válida");
+                        }
+                    }
+                    break;
+                case 4:
+                    System.out.println("Gracias por usar el programa");
+                    System.exit(0);
+                    break;
             }
-        
         }
     }
 }

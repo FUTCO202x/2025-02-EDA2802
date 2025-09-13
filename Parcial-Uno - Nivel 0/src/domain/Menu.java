@@ -28,4 +28,12 @@ public class Menu {
         System.out.println("2. Crear cuenta corriente");
         System.out.println("3. Regresar");
     }
+
+    public void menuBuscar(){
+        System.out.println("Su numero de cuenta es: ");
+        System.out.println("1. Corriente");
+        System.out.println("2. Ahorro");
+        System.out.println("3. Regresar");
+    }
+
 }
